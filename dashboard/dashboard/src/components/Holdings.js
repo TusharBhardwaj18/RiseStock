@@ -1,11 +1,22 @@
-import React from 'react'
-import { holdings } from '../Data/Data'
+import React , {useState, UseEffect} from 'react'
+// import { holdings } from '../Data/Data'
+import  axios  from 'axios';
 
 const Holdings = () => {
+
+  const [allHoldings, setAllHoldings] = useState([]);
+
+  useEffect(() => {
+  axios.get('http://localhost:3002/allHoldings').then((res) => {
+    console.log(res.data);
+   setAllHoldings(res.data);
+  });
+  }, []);
+
   return (
     <>
     <div className='holdings-container' />
-    <h3 className='title'> Holdings ({holdings.length}) </h3>
+    <h3 className='title'> Holdings ({allHoldings.length}) </h3>
     <div className='order-table'>
       <table style={{width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', display: 'table'}}>
          <colgroup >
@@ -32,7 +43,7 @@ const Holdings = () => {
         </tr>
         </thread>
         <tbody>
-        {holdings.map((stock, index)=>{
+        {allHoldings.map((stock, index)=>{
           const curValue = stock.price * stock.qty;
           const isProfit = curValue - stock.avg*stock.qty >= 0.0;
           const  profClass = isProfit ? "profit" : "loss";
