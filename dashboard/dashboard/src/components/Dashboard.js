@@ -6,13 +6,16 @@ import Orders from "./Orders";
 import Holdings from "./Holdings";
 import Positions from "./Positions";
 import Funds from "./Funds";
+import { GeneralContextProvider } from "./GeneralContext";
 
 const Dashboard = () => {
   return (
     <div className="dashboard-container">
+      <GeneralContextProvider>
       <div className="watchlist-container">
         <WatchList />
         </div>
+        </GeneralContextProvider>
       <div className="content">
         <Routes>
           <Route exact path="/" element={<Summary />} />
