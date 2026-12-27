@@ -1,4 +1,5 @@
 import React from 'react'
+import Login from '../signup/Login';
 
 const Signup = () => {
   return (
@@ -22,7 +23,7 @@ const Signup = () => {
             <input type='password' placeholder='Create your password ' className='form-control mb-3 rounded-pill p-3' style={{backgroundColor:'#998080', color:'white', border:'none'}} />
             <input type='password' placeholder='Confirm your password ' className='form-control mb-3 rounded-pill p-3' style={{backgroundColor:'#998080', color:'white', border:'none'}} />
             <button className='btn btn-primary rounded-pill p-2 mt-3 w-100 cursor-pointer' style={{backgroundColor:'#279bfa'}}>Sign Up</button>
-            <a href='/login' className='text-center fs-6 text-white-50 d-block'>Already have an account? <span style={{color:'green'}}>Login here</span></a>
+            <a href='/login' className='text-center fs-6 text-white-50 d-block'>Already have an account? <span style={{color:'green'}}>Login here </span></a>
 
           </div>
         </div>

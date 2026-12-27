@@ -4,18 +4,30 @@ const express = require('express');
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 
 const { HoldingModel } = require('./model/HoldingModel');
 const { PositionsModel } = require('./model/PositionsModel');
 const { OrdersModel } = require('./model/OrdersModel'); 
+
+const authRoute = require('./routes/AuthRoute');
+const { verifyUser } = require('./middleware/AuthMiddleware');
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: ['http://localhost:3000', 'https://localhost:5000', 'https://localhost:3002'],
+    credentials: true,
+  })
+);
 app.use(bodyParser.json());
+app.use(cookieParser());
+
+app.use('/api/auth', authRoute);
 
 // app.get('/addHoldings', async (req, res) => {
 //  let tempHoldings= [
@@ -184,17 +196,26 @@ app.use(bodyParser.json());
 //   res.send('Positions added successfully');
 // });
 
-app.get('/allHoldings', async (req, res) => {
+app.get('/allHoldings', verifyUser, async (req, res) => {
+  try{
   let allHoldings = await HoldingModel.find({});
   res.send(allHoldings);
+} catch (err) {
+  res.status(500).json({ error: "Failed to fetch holdings" });
+}
 });
 
-app.get('/allPositions', async (req, res) => {
-  let allPositions = await PositionsModel.find({});
-  res.send(allPositions);
+app.get('/allPositions', verifyUser, async (req, res) => {
+  try{
+    let allPositions = await PositionsModel.find({});
+    res.send(allPositions);
+  } catch (err) {
+    res.status(500).json({ error: "Failed to fetch positions" });
+  }
 });
 
-app.post('/newOrder', async (req, res) => {
+app.post('/newOrder', verifyUser, async (req, res) => {
+  try{
   let newOrder = new OrdersModel({
     name: req.body.name,
     qty: req.body.qty,
@@ -203,8 +224,10 @@ app.post('/newOrder', async (req, res) => {
   });
 
   await newOrder.save();
-
   res.send('Order added successfully');
+} catch (err) {
+  res.status(500).json({ error: "Failed to add order" });
+}
 });
 
 app.listen(PORT, () => {

@@ -7,11 +7,18 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(() => {
-  axios.get('http://localhost:3002/allHoldings').then((res) => {
+  axios
+   .get('http://localhost:3002/allHoldings', {
+    withCredentials: true
+  })
+  .then((res) => {
     console.log(res.data);
    setAllHoldings(res.data);
+  })
+  .catch((err) => {
+    console.error("Error fetching holdings:", err);
   });
-  }, []);
+ }, []);
 
   return (
     <>

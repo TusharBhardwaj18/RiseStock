@@ -12,6 +12,7 @@ import Navbar from './landing_page/Navbar';
 import Footer from './landing_page/Footer';
 import NotFound from './landing_page/NotFound';  
 import TermsandConditon from './landing_page/TermsandConditon';
+import Login from './landing_page/signup/Login';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -21,6 +22,7 @@ root.render(
  <Routes>
   <Route path="/" element={<HomePage />} />
   <Route path="/signup" element={<SignupPage />} />
+  <Route path="/login" element={<Login />} />
   <Route path="/about" element={<AboutPage />} />
   <Route path="/product" element={<ProductPage />} />
   <Route path="/pricing" element={<PricingPage />} />

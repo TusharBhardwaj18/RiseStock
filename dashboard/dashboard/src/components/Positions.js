@@ -1,9 +1,26 @@
-import React from 'react'
+import React, {useState, useEffect} from 'react'
 import { positions } from '../Data/Data'
+import axios from 'axios';
 const Positions = () => {
+  const [allPositions, setAllPositions] = useState([]);
+
+  useEffect(() => {
+  axios
+   .get('http://localhost:3002/allPositions', {
+    withCredentials: true
+  })
+  .then((res) => {
+    console.log(res.data);
+   setAllPositions(res.data);
+  })
+  .catch((err) => {
+    console.error("Error fetching positions:", err);
+  });
+ }, []);
+
   return (
     <>
-    <h3 className='title'>Positions ({positions.length})</h3>
+    <h3 className='title'>Positions ({allPositions.length})</h3>
     <div className='order-table' style={{overflowX: 'auto', width: '100%'}}>
        <table style={{width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', display: 'table'}}>
          <colgroup >
@@ -29,7 +46,7 @@ const Positions = () => {
               </tr>
               </thread>
               <tbody style={{ display: 'table-row-group'}}>
-              {positions.map((stock, index)=>{
+              {allPositions.map((stock, index)=>{
                 const curValue = stock.price * stock.qty;
                 const isProfit = curValue - stock.avg*stock.qty >= 0.0;
                 const  profClass = isProfit ? "profit" : "loss";

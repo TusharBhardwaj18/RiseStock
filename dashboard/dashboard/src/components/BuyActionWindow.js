@@ -11,15 +11,28 @@ const BuyActionWindow = ({ uid }) => {
 
   const { closeBuyWindow } = useContext(GeneralContext);
 
-    const handleBuyClick = () => {
-        axios.post('http://localhost:3002/newOrder', {
+    const handleBuyClick =  async () => {
+      try{
+        await axios.post('http://localhost:3002/newOrder', {
             name: uid,
             qty: stockQuantity,
             price: stockPrice,
             mode: "BUY",
-        });
-        GeneralContext.closeBuyWindow();
-    };
+        },
+        {
+          withCredentials: true, // Include credentials (cookies) in the request
+        }
+      );
+      closeBuyWindow();
+        // GeneralContext.closeBuyWindow();
+    } catch (error) {
+      if (error.response && error.response.status === 401) {
+        alert("You are not authorized. Please log in.");
+      } else {
+          alert("An error occurred while placing the order. Please try again.");
+        }
+    }
+  };
 
   const handleCancelClick = () => {
     closeBuyWindow();

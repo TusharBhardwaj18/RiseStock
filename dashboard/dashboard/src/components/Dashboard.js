@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useEffect} from "react";
+import axios from "axios";
 import { Route, Routes } from "react-router-dom";
 import WatchList from "./WatchList";
 import Summary from "./Summary";
@@ -9,6 +10,30 @@ import Funds from "./Funds";
 import { GeneralContextProvider } from "./GeneralContext";
 
 const Dashboard = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    const verifyUser = async () => {
+      try{
+        const {data} = await axios.get('http://localhost:3002/auth/verify', {
+          withCredentials: true
+        });
+        if(data.status){
+        setIsAuthenticated(true);
+         } else{ 
+            window.location.href = "http://localhost:3000/login";
+        }
+      } catch (error) {
+        window.location.href = "http://localhost:3000/login";
+      }
+    };
+    verifyUser();
+  }, []);
+
+  if (!isAuthenticated) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div className="dashboard-container">
       <GeneralContextProvider>
