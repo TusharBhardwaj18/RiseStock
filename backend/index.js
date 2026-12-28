@@ -20,14 +20,14 @@ const app = express();
 
 app.use(
   cors({
-    origin: ['http://localhost:3000', 'https://localhost:5000', 'https://localhost:3002'],
+    origin: ['http://localhost:3000', 'https://localhost:5000', 'https://localhost:3002', 'http://localhost:3001'],
     credentials: true,
   })
 );
 app.use(bodyParser.json());
 app.use(cookieParser());
 
-app.use('/api/auth', authRoute);
+app.use('/auth', authRoute);
 
 // app.get('/addHoldings', async (req, res) => {
 //  let tempHoldings= [

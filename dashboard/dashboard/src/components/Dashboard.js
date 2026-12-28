@@ -16,7 +16,7 @@ const Dashboard = () => {
     const verifyUser = async () => {
       try{
         const {data} = await axios.get('http://localhost:3002/auth/verify', {
-          withCredentials: true
+          withCredentials: true,
         });
         if(data.status){
         setIsAuthenticated(true);

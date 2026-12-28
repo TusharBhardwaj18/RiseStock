@@ -6,7 +6,7 @@ module.exports.verifyUser = (req, res, next) => {
     return res.status(401).json({ status: false, message: "Not authenticated" });
   }
 
-  jwt.verify(token, process.env.TOKEN_KEY, (err, decoded) => {
+  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
     if (err) {
       return res.status(401).json({ status: false, message: "Invalid or expired token" });
     }

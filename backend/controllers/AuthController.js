@@ -3,7 +3,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const createSecretToken = (id, role) => {
-  return jwt.sign({ id, role }, process.env.TOKEN_KEY, {
+  return jwt.sign({ id, role }, process.env.JWT_SECRET, {
     expiresIn: "3d",
   });
 };
@@ -19,7 +19,7 @@ module.exports.Signup = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const user = await UserModel.create({
       email,
-      password: hashedPassword,
+      password,
       username,
     });
 
@@ -27,7 +27,7 @@ module.exports.Signup = async (req, res) => {
     res.cookie("token", token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: false, // Set to true if using HTTPS
     });
 
     res.status(201).json({

@@ -3,9 +3,29 @@ import { Tooltip, Grow} from '@mui/material';
 import { watchlist } from '../Data/Data'
 import { BarChartOutlined, KeyboardArrowDown, KeyboardArrowUp, MoreHoriz } from '@mui/icons-material';
 import GeneralContext from './GeneralContext';
+import { DoughnutChart } from './DoughnoutChart'
 
-
+const labels = watchlist.map((subArray) => subArray['name']);
 const Watchlist = () => {
+
+  const data = {
+    labels,
+     datasets: [
+      {
+        label: "Price",
+        data: watchlist.map((stock) => stock.price),
+        backgroundColor: [
+          "rgba(255, 99, 132, 0.7)",
+          "rgba(54, 162, 235, 0.7)",
+          "rgba(255, 206, 86, 0.7)",
+          "rgba(75, 192, 192, 0.7)",
+          "rgba(153, 102, 255, 0.7)",
+          "rgba(255, 159, 64, 0.7)",
+        ],
+        borderWidth: 1,
+      },
+    ],
+  };
 
   return (
     <div className='watchlist-container' style={{ width: '32vw',minWidth:'32vw',maxWidth:'32vw',borderRight:'1px solid #333', boxSizing: 'border-box'}}>
@@ -40,6 +60,9 @@ const Watchlist = () => {
           )
         })}
       </ul>
+    
+          <DoughnutChart data={data} />
+
     </div>
   )
 }
